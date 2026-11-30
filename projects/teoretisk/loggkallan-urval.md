@@ -6,7 +6,6 @@ Teamet samlar in loggar från de fyra servrarna och från molnregeln för F1, om
 
 Loggarna skickas till den centrala loggservern `172.20.1.58:6514` med TCP/TLS. Mottagaren måste vara konfigurerad för TLS på port 6514. Källorna ska använda RFC 5424 för syslog-formatet. TLS skyddar transporten. <citation src="18,21,22"></citation>
 
-**Exempelraderna nedan är fiktiva.** De visar ett möjligt format. Den exakta raden kan skilja sig mellan distributioner och program.
 
 ## Loggkällekarta
 
@@ -17,7 +16,6 @@ Loggarna skickas till den centrala loggservern `172.20.1.58:6514` med TCP/TLS. M
 | `elev-43` | `10.40.4.34` | `172.20.1.143` | Databas (`10.40.4.32/29`) | Jesper Thomsen | System, autentisering, audit, värdbrandvägg och databas |
 | `elev-35` | `10.40.4.42` | `172.20.1.135` | Klient (`10.40.4.40/29`) | Edvin Pihl | System, autentisering, audit och värdbrandvägg |
 
-Labbadressen och den tilldelade adressen är två adresser för samma server. Använd servernamnet, till exempel `elev-05`, som stabil värdidentitet. Märk också loggar med miljön, till exempel `lab`. RFC 5424 har fält för bland annat tid, värdnamn och programnamn. <citation src="18"></citation>
 
 ## Loggkällor
 #### NOTERA: Exempelrader är endast exempel och kommer verifieras från varje elevserver.
@@ -79,13 +77,3 @@ Vid central mottagning ska rsyslog använda TCP/TLS och verifiera servercertifik
 | Fullständig paketfångst | Den behövs inte för att besvara frågorna i F1–F5. Lägg bara till den om övningen kräver nätverksforensik. |
 | Detaljerad databasfrågeloggning | Den behövs inte för att kontrollera anslutning, autentisering och fel i F3. Samla bara in frågeinnehåll om övningen kräver det. |
 | Loggar från andra värdar och tjänster | De finns inte i adressplanen eller flödestabellen. De ligger utanför detta urval. |
-
-## Kontroll före inlämning
-
-- Kontrollera att de fyra klienterna kan ansluta till `172.20.1.58:6514`.
-- Kontrollera TLS-certifikat och certifikatnamn på klient och mottagare.
-- Skicka ett testmeddelande med `logger` från varje värd.
-- Kontrollera att mottagaren visar rätt värdnamn och tidsstämpel.
-- Kontrollera att auditposter kommer med till loggservern och finns kvar lokalt.
-- Kontrollera att central retention är satt till minst 30 dagar, om detta är valt som labbkrav.
-- Kontrollera att F1-loggar från molnregeln faktiskt exporteras. De skapas inte automatiskt på `elev-05`.
