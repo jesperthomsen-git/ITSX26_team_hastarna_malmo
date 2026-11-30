@@ -1,4 +1,4 @@
-| Händelse | Huvudfallet | Elev 2 | Elev 3 | Elev 4 | Skillnader |
+| Händelse | Huvudfallet - Elev 43 | Elev 05 | Elev 10 | Elev 35 | Skillnader |
 |---|---|---|---|---|---|
 | Portskanning | 220 SYN-paket | | | | |
 | SSH brute force | 15 anslutningsförsök | | | | |
