@@ -1,11 +1,11 @@
 # Hardening logg 2026-11-23
 
-| elev-NN | getenforce && sudo semodule -l && ps -eZ | sudo /usr/local/bin/verifiera-hardning | sudo ss -tulpen | Godkänt på tre kommandon? |
+| elev-NN | getenforce && sudo systemctl is-active zonvakt && ps -eZ | sudo /usr/local/bin/verifiera-hardning | sudo ss -tulpen | Godkänt på tre kommandon? |
 |---|---|---|---|---|
-| elev-05 | träff på kommandot | Kommandot ger utskrift på vad som 'GÄLLER' från bash-skriptet | tcp          LISTEN        0             5                          0.0.0.0:7505                    0.0.0.0:*            users:(("zonvakt",pid=1010,fd=3)) | X |
-| elev-43 | träff på kommandot | Kommandot ger utskrift på vad som 'GÄLLER' från bash-skriptet | tcp          LISTEN        0             5                          0.0.0.0:7543                    0.0.0.0:*            users:(("zonvakt",pid=991,fd=3)) | X |
-| elev-10 | träff på kommandot | Kommandot ger utskrift på vad som 'GÄLLER' från bash-skriptet | tcp          LISTEN        0             5                          0.0.0.0:7510                    0.0.0.0:*            users:(("zonvakt",pid=2851,fd=3)) | X |
-| elev-35 | träff på kommandot | Kommandot ger utskrift på vad som 'GÄLLER' från bash-skriptet | tcp  LISTEN  0  5  0.0.0.0:7535  0.0.0.0:*  users:(("zonvakt",pid=1018,fd=3)) | X |
+| elev-05 | SELinux: Enforcing. Zonvakt: active. | Kommandot ger utskrift på vad som 'GÄLLER' från bash-skriptet | tcp          LISTEN        0             5                          0.0.0.0:7505                    0.0.0.0:*            users:(("zonvakt",pid=1010,fd=3)) | X |
+| elev-43 | SELinux: Enforcing. Zonvakt: active. | Kommandot ger utskrift på vad som 'GÄLLER' från bash-skriptet | tcp          LISTEN        0             5                          0.0.0.0:7543                    0.0.0.0:*            users:(("zonvakt",pid=991,fd=3)) | X |
+| elev-10 | SELinux: Enforcing. Zonvakt: active. | Kommandot ger utskrift på vad som 'GÄLLER' från bash-skriptet | tcp          LISTEN        0             5                          0.0.0.0:7510                    0.0.0.0:*            users:(("zonvakt",pid=2851,fd=3)) | X |
+| elev-35 | SELinux: Enforcing. Zonvakt: active. | Kommandot ger utskrift på vad som 'GÄLLER' från bash-skriptet | tcp  LISTEN  0  5  0.0.0.0:7535  0.0.0.0:*  users:(("zonvakt",pid=1018,fd=3)) | X |
 
 
 ## Kontroll av Wazuh
