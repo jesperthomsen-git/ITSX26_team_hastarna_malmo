@@ -22,11 +22,16 @@ ITSX26_team_hastarna_malmo/
 ├── SDP/
 ├── apps/
 ├── docs/
+│    ├── edvin/
+│    ├── jesper/
+│    ├── ludvig/
+│    ├── stefan/
+│    └── old-docs/ #legacy filer för äldre dokument som inte längre används.
 ├── evidence/
 ├── policy/
 ├── projects/
-│   ├── praktisk/
-│   └── teoretisk/
+│   ├── praktisk/              # Filer som faktiskt används i projektet
+│   └── teoretisk/             # Filer som inte direkt påverkar projektet
 ├── scripts/
 │
 └── projektinlamning/          # För projektets inlämning
