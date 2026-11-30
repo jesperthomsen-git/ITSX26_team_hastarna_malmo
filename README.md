@@ -30,8 +30,8 @@ ITSX26_team_hastarna_malmo/
 ├── evidence/
 ├── policy/
 ├── projects/
-│   ├── praktisk/              # Filer som faktiskt används i projektet
-│   └── teoretisk/             # Filer som inte direkt påverkar projektet
+│   ├── praktisk/              # Implementation, konfigurationer och verifieringar.
+│   └── teoretisk/             # Analyser, resonemang och underlag.
 ├── scripts/
 │
 └── projektinlamning/          # För projektets inlämning
