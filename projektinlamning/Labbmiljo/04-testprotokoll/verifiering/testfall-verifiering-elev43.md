@@ -51,3 +51,27 @@ table inet zon {
         }
 }
 </pre>
+
+## D3 – Kompletterande DNS-verifiering
+
+**Datum:** 2026-12-01
+
+| Testfall | Destination | Förväntat | Faktiskt | Status |
+|---|---|---|---|---|
+| D3-UDP-1 | 185.12.64.1:53 | Öppen | DNS-svar | Godkänd |
+| D3-UDP-2 | 185.12.64.2:53 | Öppen | DNS-svar | Godkänd |
+| D3-UDP-nek | 1.1.1.1:53 | Tyst | Timeout | Godkänd |
+| D3-TCP-nek | 1.1.1.1:53 | Tyst | Timeout | Godkänd |
+
+Båda nekade testfallen verifierades genom
+ZON-UT-DROP med DPT=53 och respektive protokoll.
+
+UDP: 15:16:59–15:17:02
+TCP: 15:18:43–15:18:47
+
+Tidigare positiva TCP-tester är också godkända.
+Inga ändringar av regelverket genomfördes.
+
+
+##### upddateringar:
+2026-12-01 jesperthomsen-git@elev-43: lade till ## D3 – Kompletterande DNS-verifiering
