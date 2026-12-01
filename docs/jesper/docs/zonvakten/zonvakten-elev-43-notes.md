@@ -1,8 +1,8 @@
-#| Del | Fråga | svar |
-#|---|---|---|
-#| Åtgärd |Vad ändrade jag? |---|
-#| Skäl | Varför gör det systemet säkrare? |---|
-#|Kontroll | Hur bevisar jag att ändringen fungerar? |--|
+| Del | Fråga | svar |
+|---|---|---|
+| Åtgärd |Vad ändrade jag? |---|
+| Skäl | Varför gör det systemet säkrare? |---|
+|Kontroll | Hur bevisar jag att ändringen fungerar? |--|
 
 
 
