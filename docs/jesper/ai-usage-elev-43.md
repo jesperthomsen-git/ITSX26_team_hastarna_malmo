@@ -30,7 +30,7 @@
 
 Arbetet dokumenterades under vecka 7. Journalutdraget för listen är daterat 19/11; exakta datum för övriga AI-tillfällen är inte fastställda.
 
-Underlag: [Egna zonvakt-anteckningar](docs/zonvakten/zonvakt-noteringar).
+Underlag: [Min SELinux-reflektion](https://github.com/jesperthomsen-git/ITSX26_team_hastarna_malmo/blob/main/docs/jesper/docs/zonvakten/zonvakt-noteringar.md).
 
 
 | Tillfälle | Fråga/prompt till AI | Sammanfattning av AI-svar | Vad kontrollerade du själv? | Vad ändrade eller valde du bort? | Slutsats med egna ord |
