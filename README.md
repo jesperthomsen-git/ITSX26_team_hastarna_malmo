@@ -9,33 +9,50 @@ Uppdragsgivaren är ett mellanstort svenskt företag med drift i molnet och krav
 Projektstrukturen ser ut som följande
 
 <pre>
-Main/
+ITSX26_team_hastarna_malmo/
 ├── README.md
-│
+├── .gitignore
+├── 01-adressplan.md
+├── 02-trafikbaslinje.md
+├── 03-tillitsregler.md
+├── Teamöverrenskommelse.md
+├── adressplan.md
+├── ai-usage-template.md
+├── ai-usage.md
 ├── SDP/
-│
 ├── apps/
-│
 ├── docs/
 │    ├── edvin/
 │    ├── jesper/
 │    ├── ludvig/
 │    ├── stefan/
 │    └── old-docs/ #legacy filer för äldre dokument som inte längre används.
-│
 ├── evidence/
-│
+├── policy/
 ├── projects/
-│    ├── praktisk/
-│    └── teoretisk/
-│
+│   ├── praktisk/              # Implementation, konfigurationer och verifieringar.
+│   └── teoretisk/             # Analyser, resonemang och underlag.
 ├── scripts/
 │
-├── 01-adressplan.md
-├── 02-trafikbaslinje.md
-├── 03-tillitsregler.md
-├── teamöverrenskommelse.md
-└── ai_usage.md
+└── projektinlamning/          # För projektets inlämning
+    ├── README.md              # Innehållsförteckning
+    ├── 01-adressplan.md
+    ├── 02-zonmodell.md
+    ├── 03-regelverk.md
+    ├── 04-testprotokoll.md
+    ├── 05-loggstrategi.md
+    ├── 06-detektioner.md
+    ├── 07-playbooks.md
+    ├── 08-hardningsrapport.md
+    ├── 09-incidentrapport/
+    │   ├── README.md
+    │   ├── tidslinje.md
+    │   ├── skillnadstabell.md
+    │   ├── korrelationstabell.md
+    │   ├── ai-domar.md
+    │   └── andringsforslag.md
+    ├── 10-beslutsunderlag.md
+    └── 11-metodbilaga.md
 </pre>
 
 --------------------------------------------
