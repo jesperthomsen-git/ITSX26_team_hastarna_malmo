@@ -51,7 +51,7 @@ Skillnader mot huvudfallet
 | DNS TXT | Kl. 11:12:53–11:12:57 såg jag 14 TXT-frågor i paketintervallet 696–728. | TXT-trafik syns i båda fångsterna. I min fångst kom den efter inloggningen utan någon observerad lateral SSH-anslutning däremellan. |
 | Återkommande trafik till TCP/1514 | Jag såg 34 SYN-paket till 172.20.1.58:1514 med ungefär fem sekunders mellanrum och RST-svar. | Båda fångsterna visar regelbundna anslutningsförsök som avvisas. Mönstret stöder hypotesen om en felkonfiguration. |
 
-
+Milstolpe 8
 Korrelationslogg: elev-10
 Fångst: elev-10, 2026-11-18 (UTC). Loggkälla: Wazuh Discover, index wazuh-archives-*.
 Matchning: tid (inom ca 2 s), källadress och källport.
@@ -71,3 +71,18 @@ Observation: träffarna på 172.20.1.114 är tre inloggningar kl. 11:00:56, 11:1
 Observation: ZON-IN-DROP-träffarna i fönstret 11:10–11:14 UTC kommer från elev-05 och en annan källadress, inte från 172.20.1.114.
 Slutsats (min tolkning): T1078 är styrkt för paket 533. T1021 är en hypotes, eftersom loggbevis saknas och inloggningen varade bara ca 0,24 s.
 Slutsats (min tolkning): bara den lyckade inloggningen syns i både nätverket och loggen. De andra stegen syns bara i nätverksfångsten. För att se dem i loggar behövs DNS-loggar eller nätverksloggar (till exempel Suricata) och loggar från den andra maskinen.
+
+# Korrelationstabell – Milstolpe 8
+
+**Tidsreferens:** UTC (ur fångsten)  
+**Huvudfall:** elev-05
+
+## Korrelationstabell
+
+| Steg | Nätverksbevis (paketnr + tid) | Loggbevis (tid, källa, relevant text) | Larmade en detektion? (vilken, när) | Lucka (ja/nej – vad saknas och varför) |
+| :--- | :--- | :--- | :--- | :--- |
+| **1 – Portskanning (T1046)** | Paket `87` (`11:13:44,027`) till paket `454` (`11:13:53,533`): `172.20.1.109` → `172.20.1.105` (SYN-skanning mot många portar, bl.a. port 403 och port 22). | Ingen post i Wazuh. | Nej (inget larm i loggplattformen). | **Ja** – paketnivå/halvöppna SYN-skanningar utan etablerad tjänstesession loggas inte av hostens applikationsloggar (sshd) och kräver nätverks-IDS (t.ex. Suricata/Zeek) eller brandväggsloggning. |
+| **2 – SSH brute force (T1110)** | Paket `537–677` (`11:14:01,571` – `11:14:05,129`): 15 korta TCP-anslutningsförsök från `172.20.1.109` mot `172.20.1.105:22`. | *[Kontrollera i Discover om `Failed password` från `172.20.1.109` finns i `sshd`-loggen]* | *[Ange om Wazuh/egen detektionsregel från v.6 larmade, annars Nej]* | **Ja/Delvis** – om endast lyckade inloggningar (U8.3) matades in i strömmen saknas misslyckade försök i central logg, vilket gör att brute force-fasen inte syns i loggplattformen. |
+| **3 – Lyckad SSH-inloggning / Valid Accounts (T1078)** | Paket `689` (`11:14:07,536`): `172.20.1.109:48090` → `172.20.1.105:22` (lång aktiv SSH-session). | `2026-11-18 11:14:XX` UTC (`full_log` via Wazuh, `sshd`, rule `5715`): `Accepted password for student from 172.20.1.109 port 48090` (`nonce: fdda94dc`). | Ja – Wazuh rule `5715` (Authentication success) vid mottagning i loggplattformen. | **Nej** – händelsen kan beläggas fullt ut genom korrelation mellan käll-IP, källport (`48090`) och tidsstämpel i både PCAP och Wazuh-logg. |
+| **4 – DNS-exfiltrering (T1048)** | Paket `700–730` (`11:14:17,217` – `11:14:20,456`): `172.20.1.105` → `185.12.64.1`, upprepade DNS TXT-frågor med base32-kodade subdomäner mot `*.sync.telemetri-app.net`. | Ingen post i Wazuh. | Nej (inget larm i loggplattformen). | **Ja** – utgående DNS-frågor från klienten (`172.20.1.105`) loggas inte av Linux-värden som standard och saknar DNS-query-loggning / NDR-inspektion. |
+| **5 – Felkonfigurerad tjänst (ej angrepp)** | Paket `5, 7, 9 …` (`11:12:01,194` och var 5:e sekund): `172.20.1.105` → `172.20.1.58:1514` (`[SYN]`, svar `[RST]`). | Ingen post i Wazuh (anslutningen nekas direkt på TCP-nivå). | Nej (normalt brus/felkonfiguration, ej ett angrepp). | **Ja** – nekade utgående anslutningar på port `1514` (Wazuh agent) loggas inte lokalt utan utgående brandväggsloggning eller agentens egen fellogg (`ossec.log`). |
