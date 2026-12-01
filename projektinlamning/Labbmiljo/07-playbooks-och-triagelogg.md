@@ -124,50 +124,57 @@ Skriv alltid ett skäl som någon annan kan kontrollera.
 
 ---
 
-# Playbook D4 – Datastöld (exfiltration), FIKTIV
+# Playbook D4 – Upprepade SELinux-nekanden
 
-> **FIKTIV playbook.** Vi har inget bevis för att larmet fungerar. Ingen monitor på regeln är byggd eller testad, och brus är inte mätt. Playbooken visar hur vi skulle hantera händelsen. Den ska inte tas som verifierad detektion.
-
-**Antagen regel:** `rule.mitre.id: "T1041"` (Exfiltration Over C2 Channel), index `wazuh-alerts-*`. Det är ett antagande: vi har inte sett att någon regel med det id:t larmar hos oss.
-**Monitor:** finns inte (ej byggd, ej testad).
-**Brus och falsklarmsrisk:** ej mätt.
-**Skriven av:** Stefan · **Testad av:** ej testad · **Datum:** ej testad
+**Monitor:** `D4 - Upprepade SELinux-nekanden` (regel 100200, se nedbrytning, händelse 4)  
+**Testad av:** (elev-43) · **Datum:** (01/12-2026)
 
 ## 1. Förberedelse
-- Vi vet att detektionen är ett antagande, och att den ska mätas och testas innan den litas på.
-- Vi har flödestabellen och adressplanen, så vi kan se vilka externa mål som är tillåtna.
-- Åtkomst till Discover (`wazuh-alerts-*` och `wazuh-archives-*`) och till servern via jump. Vi vet vem som triagerar och vem som får blockera.
+
+- Monitorn är Enabled, tidsramen är 5 minuter och triggern är minst 5 matchande händelser.
+- Vi vet hur ofta regeln träffar i normaltrafik: 0 träffar under 48 timmar före testet.
+- Vi har härdningsrapporten och SELinux-policyn till hands, så vi kan kontrollera vilka operationer tjänsten får utföra.
+- Åtkomst till Discover (`wazuh-alerts-*`) och till servern via jump. Vi vet vem som triagerar.
 
 ## 2. Upptäckt och analys
-1. Anteckna tid, `rule.id`, server (`location`), program/konto och mål (`dstip`) från larmet. Skriv bara det som står i loggen.
-2. Räkna hur mycket och hur ofta: en stor överföring, eller upprepade små med jämna mellanrum (jämför med U6.5)?
-3. **Sök utan serverfilter:** går samma mål från flera servrar?
-4. Är målet känt? Jämför mot flödestabellen och adressplanen. Är kontot ett tjänstekonto som borde göra detta (till exempel backup)?
-5. Finns det tecken på intrång före: misslyckade inloggningar (D1), root-kommando (D3) eller blockerad utgående trafik (D2)?
+
+1. Anteckna tid, `rule.id`, server (`location`) och relevant `full_log`. Skriv bara det som står i loggen.
+2. Identifiera process (`comm`), källdomän (`scontext`), målkontext (`tcontext`) och nekad operation.
+3. Räkna antalet nekanden och kontrollera under hur lång tid de inträffade.
+4. **Sök utan serverfilter** (`rule.id: 100200`): förekommer liknande nekanden på andra servrar?
+5. Kontrollera SELinux-läget med `getenforce` och granska lokala händelser med `sudo ausearch -m AVC -ts recent -i`.
+6. Jämför händelserna med kända säkerhetstester, administrationsarbete och andra detektioner (D1, D2 och D3).
 
 **Eskalera om något av detta stämmer:**
-- målet är okänt och står inte i flödestabellen,
-- ett tjänstekonto eller okänt program laddar upp data,
-- det sker med jämna mellanrum eller i stor mängd,
-- det sker tillsammans med D1, D2 eller D3.
 
-**Avfärda om allt detta stämmer:**
-- målet är känt och tillåtet (står i flödestabellen),
-- programmet och kontot är avsedda för detta (till exempel en dokumenterad backup),
-- någon kan bekräfta det med ett skäl som går att kontrollera.
+- en tjänst försöker upprepade gånger komma åt skyddade filer utan känd anledning,
+- en okänd process genererar upprepade nekanden,
+- nekandena sammanfaller med misstänkta inloggningar, root-kommandon eller blockerad utgående trafik,
+- liknande oväntade nekanden förekommer på flera servrar.
+
+**Avfärda som legitim aktivitet om allt detta stämmer:**
+
+- händelserna kommer från ett känt säkerhetstest eller dokumenterat administrationsarbete,
+- processen och den nekade operationen överensstämmer med testets förväntade resultat,
+- SELinux verkställer fortfarande säkerhetspolicyn,
+- aktiviteten kan bekräftas med tidsstämplade loggar eller testprotokoll.
+
+Skriv alltid ett skäl som någon annan kan kontrollera.
 
 ## 3. Begränsning, utrotning och återställning
-- **Begränsa:** blockera målet i paketfiltret och molnbrandväggen. Stoppa programmet (`systemctl stop <tjänst>`). Isolera servern vid misstänkt stöld.
-- **Utrota:** ta bort det som startade överföringen (okänt program, cron-jobb, tjänst). Byt nycklar och lösenord som kan vara läckta. Leta efter nya användare.
-- **Återställ:** återinför tjänsten först när orsaken är borta. Kontrollera vad som skickats och bedöm vilken data som berörs.
+
+- **Begränsa:** operationen är redan nekad av SELinux. Behåll Enforcing-läget. Isolera berörd tjänst vid misstänkt aktivitet efter godkännande av ansvarig.
+- **Utrota:** identifiera orsaken till nekandena. Undersök felkonfigurationer, oväntade processer och otillåtna ändringar. Ändra inte säkerhetspolicyn enbart för att få nekandena att upphöra.
+- **Återställ:** kontrollera att tjänsten fungerar normalt, att otillåtna operationer fortfarande nekas och att loggar skickas till loggservern.
 
 ## 4. Aktiviteter efter incidenten
+
 - Skriv en post i triageloggen.
-- Bygg och mät en riktig monitor, och uppdatera nedbrytningen med brus och falsklarmsrisk.
-- Skriv vad vi lärde oss.
+- Justera monitorns tröskelvärde eller tidsfönster vid behov.
+- Uppdatera brus och falsklarmsrisk i nedbrytningen.
+- Anteckna vad vi lärde oss.
 
 ---
-
 # Triagelogg
 
 ## Post 1 – D1 Brute force (normaltrafik)
@@ -266,27 +273,47 @@ Skäl:           Kommandona gäller teamets egen regelfil (/etc/nftables/zon.nft
 
 ```
 
-## Triagepost T-D4-1 (FIKTIVT EXEMPEL, inte från en riktig logg)
+## Post 4 – D4 Upprepade SELinux-nekanden
 
 ```
+ID:             T-D4-1
+Tid:            2026-12-01 09:42 svensk tid (08:42 UTC)
+Monitor/regel:  D4 - Upprepade SELinux-nekanden, rule.id 100200 (nivå 5)
+Agent/källa:    /var/log/remote/elev-43/syslog.log (server elev-43)
 
-- **ID:** T-D4-1
-- **Tid:** ej från riktig logg (övningsexempel)
-- **Monitor/regel:** antagen regel `rule.mitre.id: "T1041"` (ej testad)
-- **Agent/källa:** ej från riktig logg
+OBSERVATION (only what's in the log, no interpretation)
+Source IP:      (framgår inte av loggraden)
+User:           (initierande användare framgår inte av AVC-raden)
+Number of events and time span:
+                5 poster inom cirka 8,45 sekunder
+                (08:41:22–08:41:30 UTC).
+Relevant log line(s):
+                avc: denied { append } for pid=991 comm="zonvakt"
+                name="zonvakt-otillaten"
+                scontext=system_u:system_r:zonvakt_t:s0
+                tcontext=system_u:object_r:etc_t:s0
+                tclass=file permissive=0
+Search without host filter (query + result):
+                rule.id: 100200 (Last 48 hours) -> 6 redovisade träffar,
+                samtliga på elev-43. En från det inledande testet
+                och fem från det positiva monitortestet.
 
-**OBSERVATION** (bara det som står i loggen, ingen tolkning)
-- **Source IP:** (exempel) intern server
-- **User:** (exempel) tjänstekonto
-- **Antal händelser och tid:** (exempel) upprepade uppladdningar med jämna mellanrum
-- **Relevant loggrad:** ingen riktig loggrad, posten är en övning
-- **Sökning utan serverfilter:** `rule.mitre.id: "T1041"` -> ej körd
-
-**SLUTSATS**
-- **Vad hände:** fiktivt, ett tjänstekonto skickar data till ett externt mål.
-- **Vad berördes:** (exempel) servern och den data som skickats.
-- **Bedömning:** skulle eskaleras om målet är okänt. Kan inte bedömas utan riktig logg.
-- **Skäl:** inget granskbart skäl ännu, eftersom larmet inte är bevisat.
-- **Vad ska göras:** bygg och mät en monitor, testa den, och gör sedan om triagen med riktiga data.  
-
+SLUTSATS
+Vad hände:      Tjänsten zonvakt försökte upprepade gånger skriva
+                till en skyddad fil. SELinux nekade operationerna.
+                Monitorn utlöste ett larm klockan 08:42 UTC.
+Vad berördes:   elev-43, tjänsten zonvakt och filen
+                zonvakt-otillaten med SELinux-typen etc_t.
+Bedömning:      Legitimt (eget säkerhetstest).
+Skäl:           Jesper (elev-43) körde testa-zonvakt.sh fem gånger
+                med två sekunders väntetid mellan körningarna.
+                Tidpunkterna och operationerna stämmer med loggarna.
+                SELinux var i Enforcing-läge och säkerhetspolicyn
+                ändrades inte. Detektionen fungerade enligt
+                det förväntade resultatet.
 ```
+
+##### upddateringar:
+2026-12-02 jesperthomsen-git@elev-43: ## Post 4 – D4 Upprepade SELinux-nekanden & # Playbook D4 – Upprepade SELinux-nekanden
+
+

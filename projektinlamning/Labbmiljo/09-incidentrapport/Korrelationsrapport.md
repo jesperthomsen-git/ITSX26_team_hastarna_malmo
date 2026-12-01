@@ -1,24 +1,73 @@
+
 # Korrelationstabell – Milstolpe 8
 
-**Tidsreferens:** UTC (ur fångsten)
-**Huvudfall:** elev-NN
+**Tidsreferens:** Relativ tid i sekunder från fångstens början.
+Kompletteras med UTC.
+**Huvudfall:** elev-43
 
 ## Korrelationstabell
 
-| Steg | Nätverksbevis (paketnr + tid) | Loggbevis (tid, källa, relevant text) | Larmade en detektion? (vilken, när) | Lucka (ja/nej – vad saknas och varför) |
+| Steg | Nätverksbevis (paketnr + tid) | Loggbevis | Larmade en detektion? | Lucka |
 |---|---|---|---|---|
-| 1 – | | | | |
-| 2 – | | | | |
-| 3 – | | | | |
-| 4 – | | | | |
-| 5 – | | | | |
+| 1 – Portskanning (T1046) | Paket 87–533, 104,612–116,229 s. SYN mot flera portar. | Ej verifierat | Ej verifierat | Brandväggsloggar behöver undersökas. |
+| 2 – Misstänkt brute force (T1110) | Paket 535–677, 119,297–122,755 s. Upprepade SSH-anslutningar. | Ej verifierat | D1 relevant, men monitorn gäller elev-10. | SSH-loggar behövs för att styrka autentiseringsförsök. |
+| 3 – Misstänkt lyckad SSH-inloggning (T1078) | Paket 689, 126,433 s. Längre SSH-session. | Ej verifierat | Ej verifierat | Lyckad autentisering behöver styrkas med sshd-logg. |
+| 4 – Misstänkt lateral rörelse (T1021.004) | Paket 698–707, 133,210 s. Utgående SSH-anslutning. | Ej verifierat | Ej verifierat | Loggar från mottagande server behövs. |
+| 5 – DNS-tunnling (T1048) | Paket 710, 712, 714, 716, 728, 738, 740, 742. Tid 137–141 s. Kodliknande DNS-frågor. | Ej verifierat | D4 är inte implementerad. | DNS-loggar och fungerande detektion saknas som verifieringsunderlag. |
 
 ## Skillnader mot huvudfallet
 
-Länk till befintlig jämförelsetabell.
+Se [skillnadstabell.md](skillnadstabell.md).
 
-## Luckor
+## Luckor och föreslagna förbättringar
 
-| Steg | Vad saknas? | Vilken källa hade behövts? | Varför saknas den? |
-|---|---|---|---|
-| | | | |
+| Steg | Vad saknas? | Föreslagen förbättring |
+|---|---|---|
+| 1 | Korrelation med brandväggsloggar | Logga nekade anslutningar med flödes-ID. |
+| 2 | Bekräftade autentiseringsförsök | Utöka SSH-detektionen till samtliga servrar. |
+| 3 | Bekräftad lyckad inloggning | Säkerställ central insamling av lyckade SSH-inloggningar. |
+| 4 | Bekräftad lateral rörelse | Korrelera utgående SSH-trafik med mottagarens autentiseringslogg. |
+| 5 | Spårbarhet för DNS-tunnling | Inför DNS-loggning och detektion av avvikande DNS-frågor. |
+
+## AI-bedömningar
+
+Se [ai-domar](ai-domar).
+
+
+
+
+
+Milstolpe 8 – elev-35:s jämförelse med huvudfallet
+Fångst: U8.1-scenario.pcap (elev-35)
+Datum: 2026-11-18
+Tidsreferens: UTC. Alla tider och paketnummer nedan gäller elev-35.
+
+Skillnader mot huvudfallet
+| Steg i huvudfallet | Elev-35 | Skillnad mot huvudfallet |
+|---|---|---|
+| Portskanning | Från kl. 11:12:22 skickade 172.20.1.119:44000 220 SYN-paket till flera portar på 172.20.1.135. Första paketet var 85. | Portskanning syns i båda fångsterna. |
+| SSH-inloggning | Kl. 11:12:38–11:12:41 såg jag 15 anslutningsförsök mot port 22 (paket 533–675). Sessionen från 172.20.1.119:45605 började i paket 685 kl. 11:12:44,886971. På elev-35 registrerade sshd en lyckad lösenordsinloggning från samma IP och källport kl. 11:12:46,429041. | Båda fångsterna visar en lyckad inloggning. I min fångst föregicks den av 15 anslutningsförsök. |
+| Lateral rörelse via SSH | Jag hittade ingen utgående SSH-anslutning från min server till en annan intern värd efter inloggningen. | Den vidare SSH-anslutningen i huvudfallet saknar motsvarighet i min analys. Nästa observerade steg var DNS-trafiken. |
+| DNS TXT | Kl. 11:12:53–11:12:57 såg jag 14 TXT-frågor i paketintervallet 696–728. | TXT-trafik syns i båda fångsterna. I min fångst kom den efter inloggningen utan någon observerad lateral SSH-anslutning däremellan. |
+| Återkommande trafik till TCP/1514 | Jag såg 34 SYN-paket till 172.20.1.58:1514 med ungefär fem sekunders mellanrum och RST-svar. | Båda fångsterna visar regelbundna anslutningsförsök som avvisas. Mönstret stöder hypotesen om en felkonfiguration. |
+
+
+Korrelationslogg: elev-10
+Fångst: elev-10, 2026-11-18 (UTC). Loggkälla: Wazuh Discover, index wazuh-archives-*.
+Matchning: tid (inom ca 2 s), källadress och källport.
+
+| Steg | Nätverksbevis (Wireshark) | Loggbevis (Wazuh) | Tid (UTC) | Lucka |
+|---|---|---|---|---|
+| Portskanning (T1046) | 220 SYN-paket från en källa (källport 44000) mot många portar, första paket 83 | Sökte ZON-IN-DROP 18 nov 11:10–11:14 UTC: 2 träffar, men de är från elev-05 och en annan källa (85.217.140.47, port 443). Ingen träff från 172.20.1.114 | paket 11:11:59,156 | Loggen visar inte skanningen |
+| Port 22 hittad öppen | SYN, SYN-ACK, RST mot port 22, paket 219–221 | Ingen träff för 172.20.1.114 vid den tiden | 11:12:02,777 | Loggen saknar steget |
+| Lyckad inloggning (T1078) | Lång SSH-session, paket 533 (källport 51115) | sshd: Accepted password, regel 5715, srcip 172.20.1.114, srcport 51115 | paket 11:12:17,361, full_log 11:12:18 | Ca 1,5 s |
+| SSH vidare (T1021, hypotes) | Paket 542–551, SSH från servern till en annan intern maskin | Ingen träff på 172.20.1.118 | 11:12:22,395 | Loggen saknar steget. Utgående SSH loggas inte på min server |
+| DNS-tunnel (T1048) | 14 TXT-frågor mot samma domän, första paket 552 | Ingen träff på telemetri-app | 11:12:25,660 | Syns bara i nätverket. Wazuh tar inte emot DNS-frågor |
+| Felkonfiguration | SYN var 5:e sekund mot loggservern port 1514, svar RST | Sökte 1514: träffarna är audit-id från en annan server, inte porten. Ingen relevant träff | Hela fångsten | Loggen visar inte steget |
+| Brute force (T1110) | Saknas: bara 3 SYN mot port 22 (paket 219, 533, 542) | Saknas | – | Steget finns inte i min fångst |
+Observation och slutsats
+Observation: träffarna på 172.20.1.114 är tre inloggningar kl. 11:00:56, 11:12:18 och 11:42:00. Bara 11:12:18 (port 51115) matchar paket 533.
+
+Observation: ZON-IN-DROP-träffarna i fönstret 11:10–11:14 UTC kommer från elev-05 och en annan källadress, inte från 172.20.1.114.
+Slutsats (min tolkning): T1078 är styrkt för paket 533. T1021 är en hypotes, eftersom loggbevis saknas och inloggningen varade bara ca 0,24 s.
+Slutsats (min tolkning): bara den lyckade inloggningen syns i både nätverket och loggen. De andra stegen syns bara i nätverksfångsten. För att se dem i loggar behövs DNS-loggar eller nätverksloggar (till exempel Suricata) och loggar från den andra maskinen.
