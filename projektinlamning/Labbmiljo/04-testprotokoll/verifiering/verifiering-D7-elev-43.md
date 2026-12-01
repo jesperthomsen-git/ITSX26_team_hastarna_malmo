@@ -61,7 +61,7 @@ Både positivt och negativt funktionstest är godkända.
 
 
 
-##### upddateringar:
+##### uppdateringar:
 2026-12-01 jesperthomsen-git@elev-43: tagit bort `| Beständighet | Kontroll efter omstart | D7 fortfarande aktiv | Ej testat | Kvarstår | och lagt ` till `| Beständighet | uptime -s och sudo nft list ruleset | D7 fortfarande aktiv | Omstart 2026-12-01 15:06:04, korrekt D7-regel aktiv | Godkänd |`
 
 

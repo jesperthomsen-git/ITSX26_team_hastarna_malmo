@@ -59,6 +59,6 @@ Samtliga genomförda anslutningstester överensstämmer med förväntat utfall. 
 
 
 
-##### upddateringar:
+##### uppdateringar:
 2026-12-01 jesperthomsen-git@elev-43: tagit bort ## Testresultat, ## Begränsningar och ## Slutsats med ny info
 

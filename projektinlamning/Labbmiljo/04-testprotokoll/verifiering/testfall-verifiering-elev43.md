@@ -111,7 +111,7 @@ störningar i nätverksanslutningen.
 
 Status: Delvis verifierad.
 
-##### upddateringar:
+##### uppdateringar:
 2026-12-01 jesperthomsen-git@elev-43: lade till ## D3 – Kompletterande DNS-verifiering
 2026-12-01 jesperthomsen-git@elev-43: lade till ## D4 – NTP-verifiering
 2026-12-01 jesperthomsen-git@elev-43: lade till ## D6 – DHCP-verifiering
