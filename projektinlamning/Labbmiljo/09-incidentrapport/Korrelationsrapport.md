@@ -3,24 +3,18 @@
 
 # Milstolpe 8 – elev-43:s Huvudfallet
 
-**Tidsreferens:** Relativ tid i sekunder från fångstens början.
-Kompletteras med UTC.
-**Huvudfall:** elev-43
+Fångst: U8.1-scenario.pcap (elev-43)
+Datum: 2026-11-18
+Tidsreferens: UTC. Alla tider och paketnummer nedan gäller elev-43.
 
-## Korrelationslogg – elev-43
-
-**Datum:** 2026-11-18  
-**Tidsreferens:** UTC, ungefärliga pakettider.  
-**Beviskällor:** Wireshark och Wazuh Discover.
-
-| Händelse | Paket | Tid (UTC) | Loggbevis | Bedömning |
-|---|---|---|---|---|
-| Portskanning (T1046) | 87–533 | 11:11:04–16 | Inga matchande träffar | Stöds av nätverksbevis |
-| Brute force (T1110) | 535–677 | 11:11:19–23 | Inga matchande träffar | Misstänkt |
-| SSH-inloggning (T1078) | 689 | 11:11:26 | Accepted password, 11:11:28.308777, källport 58455 | Lyckad autentisering bekräftad |
-| Lateral rörelse (T1021.004) | 698–707 | 11:11:33 | Inga matchande träffar | Misstänkt |
-| DNS-tunnling (T1048) | 710–742 | 11:11:37–41 | Inga matchande träffar | Misstänkt |
-| Felkonfiguration (TCP/1514) | Upprepade SYN och RST/ACK | Ej fastställd | Inga träffar den 18 november | Misstänkt felkonfiguration |
+| Händelse | Paket | Tid (UTC) | Loggbevis | Bedömning | Detektion |
+|---|---|---|---|---|---|
+| Portskanning (T1046) | 87–533 | 11:11:04–16 | Inga matchande träffar | Stöds av nätverksbevis | Ej verifierat |
+| Brute force (T1110) | 535–677 | 11:11:19–23 | Inga matchande träffar | Misstänkt | Ej verifierat |
+| SSH-inloggning (T1078) | 689 | 11:11:26 | Accepted password, 11:11:28.308777, källport 58455 | Lyckad autentisering bekräftad | Ej verifierat |
+| Lateral rörelse (T1021.004) | 698–707 | 11:11:33 | Inga matchande träffar | Misstänkt | Ej verifierat |
+| DNS-tunnling (T1048) | 710–742 | 11:11:37–41 | Inga matchande träffar | Misstänkt | Ej verifierat |
+| Felkonfiguration (TCP/1514) | Upprepade SYN och RST/ACK | Ej fastställd | Inga träffar den 18 november | Misstänkt felkonfiguration | Ej verifierat |
 
 ### Slutsats
 
@@ -36,7 +30,7 @@ Avsaknad av loggträffar innebär inte nödvändigtvis att händelserna inte log
 - Utöka detektionen av upprepade SSH-försök.
 - Korrelera SSH-trafik med mottagande servers autentiseringsloggar.
 - Inför DNS-loggning och detektion av avvikande DNS-frågor.
-- Undersök orsaken till avvisade anslutningar mot TCP/1514.|
+- Undersök orsaken till avvisade anslutningar mot TCP/1514.
 
 ## Skillnader mot huvudfallet
 
@@ -47,8 +41,9 @@ Se [skillnadstabell.md](skillnadstabell.md).
 Fångst: U8.1-scenario.pcap (elev-35)
 Datum: 2026-11-18
 Tidsreferens: UTC. Alla tider och paketnummer nedan gäller elev-35.
+**Jämförelsefall:** elev-35
 
-Skillnader mot huvudfallet
+## Skillnader mot huvudfallet
 | Steg i huvudfallet | Elev-35 | Skillnad mot huvudfallet |
 |---|---|---|
 | Portskanning | Från kl. 11:12:22 skickade 172.20.1.119:44000 220 SYN-paket till flera portar på 172.20.1.135. Första paketet var 85. | Portskanning syns i båda fångsterna. |
@@ -61,6 +56,9 @@ Skillnader mot huvudfallet
 Korrelationslogg: elev-10
 Fångst: elev-10, 2026-11-18 (UTC). Loggkälla: Wazuh Discover, index wazuh-archives-*.
 Matchning: tid (inom ca 2 s), källadress och källport.
+**Jämförelsefall:** elev-10
+
+## Skillnader mot huvudfallet
 
 | Steg | Nätverksbevis (Wireshark) | Loggbevis (Wazuh) | Tid (UTC) | Lucka |
 |---|---|---|---|---|
@@ -78,12 +76,12 @@ Observation: ZON-IN-DROP-träffarna i fönstret 11:10–11:14 UTC kommer från e
 Slutsats (min tolkning): T1078 är styrkt för paket 533. T1021 är en hypotes, eftersom loggbevis saknas och inloggningen varade bara ca 0,24 s.
 Slutsats (min tolkning): bara den lyckade inloggningen syns i både nätverket och loggen. De andra stegen syns bara i nätverksfångsten. För att se dem i loggar behövs DNS-loggar eller nätverksloggar (till exempel Suricata) och loggar från den andra maskinen.
 
-# ilstolpe 8 elev-05:s jämförelse med huvudfallet
+# Milstolpe 8 elev-05:s jämförelse med huvudfallet
 
 **Tidsreferens:** UTC (ur fångsten)  
-**Huvudfall:** elev-05
+**Jämförelsefall:** elev-05
 
-## Korrelationstabell
+## Skillnader mot huvudfallet
 
 | Steg | Nätverksbevis (paketnr + tid) | Loggbevis (tid, källa, relevant text) | Larmade en detektion? (vilken, när) | Lucka (ja/nej – vad saknas och varför) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -92,6 +90,16 @@ Slutsats (min tolkning): bara den lyckade inloggningen syns i både nätverket o
 | **3 – Lyckad SSH-inloggning / Valid Accounts (T1078)** | Paket `689` (`11:14:07,536`): `172.20.1.109:48090` → `172.20.1.105:22` (lång aktiv SSH-session). | `2026-11-18 11:14:XX` UTC (`full_log` via Wazuh, `sshd`, rule `5715`): `Accepted password for student from 172.20.1.109 port 48090` (`nonce: fdda94dc`). | Ja – Wazuh rule `5715` (Authentication success) vid mottagning i loggplattformen. | **Nej** – händelsen kan beläggas fullt ut genom korrelation mellan käll-IP, källport (`48090`) och tidsstämpel i både PCAP och Wazuh-logg. |
 | **4 – DNS-exfiltrering (T1048)** | Paket `700–730` (`11:14:17,217` – `11:14:20,456`): `172.20.1.105` → `185.12.64.1`, upprepade DNS TXT-frågor med base32-kodade subdomäner mot `*.sync.telemetri-app.net`. | Ingen post i Wazuh. | Nej (inget larm i loggplattformen). | **Ja** – utgående DNS-frågor från klienten (`172.20.1.105`) loggas inte av Linux-värden som standard och saknar DNS-query-loggning / NDR-inspektion. |
 | **5 – Felkonfigurerad tjänst (ej angrepp)** | Paket `5, 7, 9 …` (`11:12:01,194` och var 5:e sekund): `172.20.1.105` → `172.20.1.58:1514` (`[SYN]`, svar `[RST]`). | Ingen post i Wazuh (anslutningen nekas direkt på TCP-nivå). | Nej (normalt brus/felkonfiguration, ej ett angrepp). | **Ja** – nekade utgående anslutningar på port `1514` (Wazuh agent) loggas inte lokalt utan utgående brandväggsloggning eller agentens egen fellogg (`ossec.log`). |
+
+### Återstående kompletteringar – elev-05
+
+- T1110: Verifiera misslyckade SSH-inloggningar i Wazuh och dokumentera eventuella loggluckor.
+- T1078: Komplettera med exakt UTC-tidsstämpel för lyckad SSH-inloggning och korrelera mot paket 689.
+- Detektion: Verifiera om regel 5715 och övriga relevanta detektionsregler larmade.
+- Ersätt kvarvarande platshållare med verifierade resultat.
+
+**Status:** Inväntar individuell verifiering av elev-05.
+
 
 ## Luckor och föreslagna förbättringar
 
@@ -109,7 +117,6 @@ Se [ai-domar](ai-domar).
 
 
 ##### upddateringar:
-2026-12-02 jesperthomsen-git@elev-43: Tagit bort huvuddelen mot en verifierad del # Milstolpe 8 – elev-43:s Huvudfallet.
-
-2026-12-02 jesperthomsen-git@elev-43: Lagt till allas korrelationsrapporter till en fullständig rapport.
-
+2026-12-01 jesperthomsen-git@elev-43: Tagit bort huvuddelen mot en verifierad del # Milstolpe 8 – elev-43:s Huvudfallet.
+2026-12-01 jesperthomsen-git@elev-43: Lagt till allas korrelationsrapporter till en fullständig rapport.
+2026-12-01 jesperthomsen-git@elev-43: lagt till ### Återstående kompletteringar – elev-05
