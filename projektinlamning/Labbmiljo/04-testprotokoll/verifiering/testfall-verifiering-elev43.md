@@ -1,0 +1,53 @@
+Verifiering av CSV skript på inkommande: `sudo journalctl -k --since today | grep "ZON-IN-DROP"`
+
+Dec 01 11:16:32 elev-43 kernel: ZON-IN-DROP IN=eth1 OUT= MAC=86:00:00:26:0f:80:d2:74:7f:6e:37:e3:08:00 SRC=172.20.1.2 DST=172.20.1.143 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=4834 DF PROTO=TCP SPT=35584 DPT=80 WINDOW=64860 RES=0x00 SYN URGP=0
+Dec 01 11:16:33 elev-43 kernel: ZON-IN-DROP IN=eth1 OUT= MAC=86:00:00:26:0f:80:d2:74:7f:6e:37:e3:08:00 SRC=172.20.1.2 DST=172.20.1.143 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=4835 DF PROTO=TCP SPT=35584 DPT=80 WINDOW=64860 RES=0x00 SYN URGP=0
+Dec 01 11:18:12 elev-43 kernel: ZON-IN-DROP IN=eth1 OUT= MAC=86:00:00:26:0f:80:d2:74:7f:6e:37:e3:08:00 SRC=172.20.1.2 DST=172.20.1.143 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=64807 DF PROTO=TCP SPT=47704 DPT=80 WINDOW=64860 RES=0x00 SYN URGP=0
+Dec 01 11:18:13 elev-43 kernel: ZON-IN-DROP IN=eth1 OUT= MAC=86:00:00:26:0f:80:d2:74:7f:6e:37:e3:08:00 SRC=172.20.1.2 DST=172.20.1.143 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=64808 DF PROTO=TCP SPT=47704 DPT=80 WINDOW=64860 RES=0x00 SYN URGP=0
+Dec 01 11:32:44 elev-43 kernel: ZON-IN-DROP IN=eth1 OUT= MAC=86:00:00:26:0f:80:d2:74:7f:6e:37:e3:08:00 SRC=172.20.1.2 DST=172.20.1.143 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=38174 DF PROTO=TCP SPT=35378 DPT=80 WINDOW=64860 RES=0x00 SYN URGP=0
+Dec 01 11:32:45 elev-43 kernel: ZON-IN-DROP IN=eth1 OUT= MAC=86:00:00:26:0f:80:d2:74:7f:6e:37:e3:08:00 SRC=172.20.1.2 DST=172.20.1.143 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=38175 DF PROTO=TCP SPT=35378 DPT=80 WINDOW=64860 RES=0x00 SYN URGP=0
+Dec 01 11:32:47 elev-43 kernel: ZON-IN-DROP IN=eth1 OUT= MAC=86:00:00:26:0f:80:d2:74:7f:6e:37:e3:08:00 SRC=172.20.1.2 DST=172.20.1.143 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=11373 DF PROTO=TCP SPT=38850 DPT=80 WINDOW=64860 RES=0x00 SYN URGP=0
+Dec 01 11:32:48 elev-43 kernel: ZON-IN-DROP IN=eth1 OUT= MAC=86:00:00:26:0f:80:d2:74:7f:6e:37:e3:08:00 SRC=172.20.1.2 DST=172.20.1.143 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=11374 DF PROTO=TCP SPT=38850 DPT=80 WINDOW=64860 RES=0x00 SYN URGP=0
+Dec 01 11:37:34 elev-43 kernel: ZON-IN-DROP IN=eth1 OUT= MAC=86:00:00:26:0f:80:d2:74:7f:6e:37:e3:08:00 SRC=172.20.1.2 DST=172.20.1.143 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=16197 DF PROTO=TCP SPT=55276 DPT=80 WINDOW=64860 RES=0x00 SYN URGP=0
+Dec 01 11:37:35 elev-43 kernel: ZON-IN-DROP IN=eth1 OUT= MAC=86:00:00:26:0f:80:d2:74:7f:6e:37:e3:08:00 SRC=172.20.1.2 DST=172.20.1.143 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=16198 DF PROTO=TCP SPT=55276 DPT=80 WINDOW=64860 RES=0x00 SYN URGP=0
+Dec 01 11:54:30 elev-43 kernel: ZON-IN-DROP IN=eth2 OUT= MAC=86:00:00:19:fb:c3:d2:74:7f:6e:37:e3:08:00 SRC=10.40.4.20 DST=10.40.4.34 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=35328 DF PROTO=TCP SPT=41570 DPT=5432 WINDOW=64860 RES=0x00 SYN URGP=0
+Dec 01 11:54:31 elev-43 kernel: ZON-IN-DROP IN=eth2 OUT= MAC=86:00:00:19:fb:c3:d2:74:7f:6e:37:e3:08:00 SRC=10.40.4.20 DST=10.40.4.34 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=35329 DF PROTO=TCP SPT=41570 DPT=5432 WINDOW=64860 RES=0x00 SYN URGP=0
+
+Verifiering av CSV skript på utgående: `sudo journalctl -k --since today | grep "ZON-UT-DROP"`
+Dec 01 11:42:44 elev-43 kernel: ZON-UT-DROP IN= OUT=eth0 SRC=178.105.121.88 DST=2.28.140.211 LEN=60 TOS=0x08 PREC=0x40 TTL=64 ID=51980 DF PROTO=TCP SPT=50222 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0
+Dec 01 11:42:45 elev-43 kernel: ZON-UT-DROP IN= OUT=eth0 SRC=178.105.121.88 DST=2.28.140.211 LEN=60 TOS=0x08 PREC=0x40 TTL=64 ID=51981 DF PROTO=TCP SPT=50222 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0
+Dec 01 11:42:47 elev-43 kernel: ZON-UT-DROP IN= OUT=eth0 SRC=178.105.121.88 DST=2.28.140.211 LEN=60 TOS=0x08 PREC=0x40 TTL=64 ID=51982 DF PROTO=TCP SPT=50222 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0
+Dec 01 11:42:51 elev-43 kernel: ZON-UT-DROP IN= OUT=eth0 SRC=178.105.121.88 DST=2.28.140.211 LEN=60 TOS=0x08 PREC=0x40 TTL=64 ID=51983 DF PROTO=TCP SPT=50222 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0
+Dec 01 11:42:59 elev-43 kernel: ZON-UT-DROP IN= OUT=eth0 SRC=178.105.121.88 DST=2.28.140.211 LEN=60 TOS=0x08 PREC=0x40 TTL=64 ID=51984 DF PROTO=TCP SPT=50222 DPT=22 WINDOW=64240 RES=0x00 SYN URGP=0
+
+Aktiv nftables vid verifiering: `sudo nft list ruleset`
+
+<pre>
+table inet zon {
+        chain in {
+                type filter hook input priority filter; policy drop;
+                ct state established,related accept
+                ct state invalid drop
+                iif "lo" accept
+                iifname "eth1" ip saddr 172.20.1.2 tcp dport 22 accept comment "D1 SSH från jump"
+                iifname "eth1" ip saddr 172.20.1.10 tcp dport 22 accept comment "D2 kontroll från CTF"
+                iifname "eth1" ip saddr { 172.20.1.2, 172.20.1.10 } ip daddr 172.20.1.143 tcp dport 7543 accept comment "D8 Zonvakt"
+                iifname "eth1" ip saddr 172.20.1.10 ip daddr 172.20.1.143 tcp dport 80 accept comment "D9 CTF Apache"
+                limit rate 10/minute burst 5 packets log prefix "ZON-IN-DROP " level info
+        }
+
+        chain ut {
+                type filter hook output priority filter; policy drop;
+                ct state established,related accept
+                oif "lo" accept
+                ip daddr { 185.12.64.1, 185.12.64.2 } meta l4proto { tcp, udp } th dport 53 accept comment "D3 DNS"
+                ip daddr 213.239.239.164 udp dport 123 accept comment "D4 NTP chrony"
+                ip daddr 172.20.1.58 tcp dport 6514 accept comment "D5 logg till loggserver över TLS"
+                oifname "eth1" ip daddr 172.20.0.1 udp sport 68 udp dport 67 accept comment "D6 DHCP eth1"
+                oifname "eth2" ip daddr 10.40.4.1 udp sport 68 udp dport 67 accept comment "D6 DHCP eth2"
+                ip daddr 172.31.1.1 udp dport 67 accept comment "D6 DHCP ut"
+                ip daddr 146.75.122.132 tcp dport 443 accept comment "D7 Rocky Linux paketuppdateringar"
+                limit rate 10/minute burst 5 packets log prefix "ZON-UT-DROP " level info
+        }
+}
+</pre>

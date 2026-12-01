@@ -1,0 +1,5 @@
+id,kalla,destination,port,protokoll,riktning,forvantat,faktiskt
+D3-tcp-1,elev-43,185.12.64.1,53,tcp,ut,oppen,
+D3-tcp-2,elev-43,185.12.64.2,53,tcp,ut,oppen,
+D5-till,elev-43,172.20.1.58,6514,tcp,ut,oppen,
+D7-till,elev-43,146.75.122.132,443,tcp,ut,oppen,
