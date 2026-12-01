@@ -74,7 +74,7 @@ Min slutsats är att AI var mest användbart som bollplank och förklarande stö
 |---|---|---|---|---|---|
 | 30/11 – D7 | Hur begränsar och verifierar jag utgående HTTPS för paketuppdateringar? | AI hjälpte mig att resonera om destinationsbegränsning och positiva och negativa funktionstester. | Kontrollerade aktiv nftables-regel, körde dnf makecache --refresh för BaseOS, AppStream och Extras samt testade HTTPS mot example.com. Timeout och ZON-UT-DROP med DPT=443 bekräftade blockeringen. | Begränsade D7 till paketförrådets IP-adress i stället för att tillåta all utgående HTTPS. Dokumenterade att CDN-adressen kan förändras eller delas med andra tjänster. | En IP-baserad regel minskar angreppsytan men är inte samma sak som en domänbaserad begränsning. Både tillåten och nekad trafik behöver testas. |
 
-Underlag: [Verifiering av D7](../../projektinlamning/Labbmiljo/04-testprotokoll/verifiering/verifiering-D7-elev-43.md).
+Underlag: [Egna zonvakt-anteckningar](docs/zonvakten/zonvakt-noteringar.md).
 
 ### 1/12 – Individuell verifiering efter lärarfeedback
 
