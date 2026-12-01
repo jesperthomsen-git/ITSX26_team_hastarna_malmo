@@ -22,7 +22,7 @@ Minska angreppsytan och tillämpa minsta privilegium.
 | Aktiv brandväggsregel | sudo nft list ruleset | D7 begränsad till 146.75.122.132:443 | Överensstämmer | Godkänd |
 | Paketuppdateringar | sudo dnf makecache --refresh | Samtliga tre förråd nås | Metadata cache created | Godkänd |
 | Otillåten HTTPS | curl -4 -I --connect-timeout 5 https://example.com | Timeout | Timeout och ZON-UT-DROP med DPT=443 | Godkänd |
-| Beständighet | Kontroll efter omstart | D7 fortfarande aktiv | Ej testat | Kvarstår |
+| Beständighet | uptime -s och sudo nft list ruleset | D7 fortfarande aktiv | Omstart 2026-12-01 15:06:04, korrekt D7-regel aktiv | Godkänd |
 
 ## Rådata
 
@@ -57,3 +57,11 @@ privilegium.
   ZON-UT-DROP, PROTO=TCP och DPT=443.
 
 Både positivt och negativt funktionstest är godkända.
+
+
+
+
+##### upddateringar:
+2026-12-01 jesperthomsen-git@elev-43: tagit bort `| Beständighet | Kontroll efter omstart | D7 fortfarande aktiv | Ej testat | Kvarstår | och lagt ` till `| Beständighet | uptime -s och sudo nft list ruleset | D7 fortfarande aktiv | Omstart 2026-12-01 15:06:04, korrekt D7-regel aktiv | Godkänd |`
+
+

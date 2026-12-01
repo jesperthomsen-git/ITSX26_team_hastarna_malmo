@@ -314,6 +314,6 @@ Skäl:           Jesper (elev-43) körde testa-zonvakt.sh fem gånger
 ```
 
 ##### upddateringar:
-2026-12-02 jesperthomsen-git@elev-43: Tagit bort fiktiv D4 del och ersatt den med ## Post 4 – D4 Upprepade SELinux-nekanden & # Playbook D4 – Upprepade SELinux-nekanden
+2026-12-01 jesperthomsen-git@elev-43: Tagit bort fiktiv D4 del och ersatt den med ## Post 4 – D4 Upprepade SELinux-nekanden & # Playbook D4 – Upprepade SELinux-nekanden
 
 
