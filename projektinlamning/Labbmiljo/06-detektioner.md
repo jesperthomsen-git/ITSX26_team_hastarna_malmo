@@ -100,11 +100,18 @@ Det negativa testet gav 0 träffar och triggern returnerade `false`.
 
 Tekniskt testresultat: Godkänt.
 
-Oberoende test av annan gruppmedlem återstår.
+Oberoende test genomfördes av Stefan (elev-10)
+2026-12-01 kl. 10:21 UTC.
+
+Fem matchande händelser registrerades centralt
+i Wazuh inom cirka åtta sekunder.
+
+Resultat: Godkänd verifiering av logginsamling
+och Wazuh-regel 100200 på ytterligare en server.
 
 ### Tidigare detektionsförsök
 
 Den tidigare planerade exfiltrationsdetektionen ersattes eftersom den inte kunde verifieras med tillgängliga loggar och regler.
 
 ##### upddateringar:
-2026-12-02 jesperthomsen-git@elev-43: ## Händelse 4: Upprepade SELinux-nekanden
+2026-12-02 jesperthomsen-git@elev-43: Tagit bort fiktiv D4 del och ersatt den med ## Händelse 4: Upprepade SELinux-nekanden
