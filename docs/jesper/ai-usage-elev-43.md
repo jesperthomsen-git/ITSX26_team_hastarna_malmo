@@ -33,6 +33,10 @@
 
 ### Vecka 7 – SELinux och zonvakt
 
+Arbetet dokumenterades under vecka 7. Journalutdraget för listen är daterat 19/11; exakta datum för övriga AI-tillfällen är inte fastställda.
+
+Underlag: [Egna zonvakt-anteckningar](docs/zonvakten/zonvakten-elev-43-notes.md).
+
 | Tillfälle | Fråga/prompt till AI | Sammanfattning av AI-svar | Vad kontrollerade du själv? | Vad ändrade eller valde du bort? | Slutsats med egna ord |
 |---|---|---|---|---|---|
 | Vecka 7 – Domänövergång | Hur fungerar övergången mellan SELinux-domäner och hur kontrollerar jag att zonvakt körs i rätt domän? | AI förklarade processkontext, filkontext, entrypoint och domänövergång. | Kontrollerade tjänstens konfiguration, processkontext med ps -eZ och filkontext med ls -Z. Anteckningarna beskriver övergången från init_t till zonvakt_t via zonvakt_exec_t. | Jag gick vidare från den generella förklaringen och undersökte min egen tjänst och policy. | Jag lärde mig att kontrollera både processens och programmets SELinux-kontext, inte bara att tjänsten är aktiv. |
@@ -68,6 +72,14 @@ Min slutsats är att AI var mest användbart som bollplank och förklarande stö
 | 29/11 – Instuderingsövningar | Hur kan lärarens lösningsförslag sammanställas? | AI hjälpte till att strukturera dokumentet, förenkla språket och formulera svaren utifrån lärarens lösningsförslag. | Jämförde formuleringarna med lärarens lösningsförslag och behöll innehåll som stämde med underlaget. | Använde AI för struktur och språk, inte för att ersätta lösningsförslaget eller hitta på svar. | AI kan göra materialet lättare att läsa, men facit och egna kunskaper måste styra vad som lämnas in. |
 
 
+### 30/11 – Begränsning av D7
+
+| Tillfälle | Fråga/prompt till AI | Sammanfattning av AI-svar | Vad kontrollerade du själv? | Vad ändrade eller valde du bort? | Slutsats med egna ord |
+|---|---|---|---|---|---|
+| 30/11 – D7 | Hur begränsar och verifierar jag utgående HTTPS för paketuppdateringar? | AI hjälpte mig att resonera om destinationsbegränsning och positiva och negativa funktionstester. | Kontrollerade aktiv nftables-regel, körde dnf makecache --refresh för BaseOS, AppStream och Extras samt testade HTTPS mot example.com. Timeout och ZON-UT-DROP med DPT=443 bekräftade blockeringen. | Begränsade D7 till paketförrådets IP-adress i stället för att tillåta all utgående HTTPS. Dokumenterade att CDN-adressen kan förändras eller delas med andra tjänster. | En IP-baserad regel minskar angreppsytan men är inte samma sak som en domänbaserad begränsning. Både tillåten och nekad trafik behöver testas. |
+
+Underlag: [Verifiering av D7](../../projektinlamning/Labbmiljo/04-testprotokoll/verifiering/verifiering-D7-elev-43.md).
+
 ### 1/12 – Individuell verifiering efter lärarfeedback
 
 | Tillfälle | Fråga/prompt till AI | Sammanfattning av AI-svar | Vad kontrollerade du själv? | Vad ändrade eller valde du bort? | Slutsats med egna ord |
@@ -76,7 +88,7 @@ Min slutsats är att AI var mest användbart som bollplank och förklarande stö
 | 1/12 – DNS | Hur verifierar jag tillåten och nekad DNS-trafik över UDP och TCP? | AI föreslog separata funktionstester mot tillåtna och otillåtna DNS-servrar samt kontroll av brandväggsloggar. | Testade DNS mot 185.12.64.1 och 185.12.64.2. Testade nekad UDP- och TCP-trafik mot 1.1.1.1 och kontrollerade ZON-UT-DROP, protokoll och port 53. | Använde befintliga verktyg i stället för att installera nya program. | DNS-svar och brandväggsloggar gav underlag för både tillåten och blockerad trafik. |
 | 1/12 – NTP | Hur verifierar jag att rätt NTP-server används och att en otillåten server blockeras? | AI föreslog kontroll av chronys aktiva tidskälla och ett separat test mot en otillåten NTP-destination. | Kontrollerade `chronyc -n sources`, såg 213.239.239.164 som vald tidsserver med Reach 377 och kontrollerade loggen efter ett separat UDP-test mot 162.159.200.1:123. | Python-testet gav PermissionError. Jag använde därför ZON-UT-DROP med PROTO=UDP och DPT=123 för att verifiera att paketet blockerades. | Ett felmeddelande från klienten räcker inte ensamt för att fastställa orsaken; brandväggsloggen gav det avgörande stödet. |
 | 1/12 – Loggtrafik | Hur verifierar jag att TCP/514 är blockerad medan TCP/6514 används för krypterad loggning? | AI föreslog ett negativt TCP-test och kontroll av brandväggsloggen. | Testade TCP/514 och fick timeout (124). Kontrollerade ZON-UT-DROP och extraherade målporten med `grep -o`. | Den första visningen av loggraden visade DPT=51 trots att sökningen avsåg DPT=514. Jag gjorde en separat extraktion av fältet och fick DPT=514. | När loggutdata såg motsägelsefulla ut kontrollerade jag det enskilda fältet innan jag drog slutsatsen. Tidigare positivt test mot TCP/6514 fanns sedan tidigare. |
-| 1/12 – DHCP | Hur kan DHCP-status kontrolleras utan att riskera nätverksanslutningen? | AI föreslog att kontrollera NetworkManager-loggar efter DHCP-händelser. | Kontrollerade `journalctl -u NetworkManager -b` och såg att eth0 fick en DHCP-lease med adress 178.105.121.88. | Avstod från aktiva DHCP-tester eftersom de kunde störa nätverksanslutningen. | DHCP-lease är bekräftad, men loggen verifierar inte ensam de specifika D6-brandväggsreglerna. |
+| 1/12 – DHCP | Hur kan DHCP-status kontrolleras utan att riskera nätverksanslutningen? | AI föreslog att kontrollera NetworkManager-loggar efter DHCP-händelser. | Kontrollerade `journalctl -u NetworkManager -b` och såg att eth0 fick en DHCP-lease med en tilldelad IP-adress. | Avstod från aktiva DHCP-tester eftersom de kunde störa nätverksanslutningen. | DHCP-lease är bekräftad, men loggen verifierar inte ensam de specifika D6-brandväggsreglerna. |
 | 1/12 – Dokumentation efter feedback | Hjälp mig sammanställa testresultat, begränsningar och slutsatser utan att markera oprövade flöden som godkända. | AI hjälpte till att strukturera testresultat, begränsningar och slutsatser i verifieringens README. | Jämförde sammanställningen med egna kommandoutdata, journalctl-loggar och tidigare testprotokoll. | Behöll ej verifierade flöden som begränsningar och skilde mellan direkt testresultat och loggbaserad verifiering. | Dokumentationen måste visa både vad som faktiskt verifierats och vad som fortfarande är okänt eller ofullständigt. |
 
 ### Egen reflektion – 1/12
@@ -104,7 +116,7 @@ Min slutsats är att AI kan hjälpa till med felsökning och dokumentation, men 
 
 ## 5. Utelämningslista
 
-* Känslig information som IP addresser, nycklar, tokens
+* Känsliga IP-adresser som identifierar den egna labbservern, nycklar, tokens och andra autentiseringsuppgifter utelämnas. Publika tjänsteadresser som behövs för att förstå testresultaten kan anges.
 * personlig information som inte är mitt namn eller som redan finns från registreringen av konto
 
 
