@@ -38,3 +38,5 @@ Värden är den strikta kontrollen. Molnet är ett grövre skydd som inte behöv
 |---|---|---|
 | HTTP tcp/80 mot 46.224.108.117 var 40:e sekund | Nekas av N1 | Okänt syfte och okrypterad trafik. Tillåts först när syfte och ägare är utredda |
 | tcp/4444 mot 203.0.113.104 | Nekas av N1, och loggen larmas | Ovanlig port och en enda utgående anslutning utan motivering |
+
+

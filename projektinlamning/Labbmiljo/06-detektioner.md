@@ -9,7 +9,7 @@ Playbooks och triagelogg finns i `playbooks-triagelogg.md`.
 | D1 | Brute force mot SSH | `Brute force SSH elev-10 (T1110)` | elev-10 | T1110 | 5710: 61 larm. 5712: 2 larm | 5710: cirka 115. 5712: cirka 4 | Hög för 5710, lägre för 5712 |
 | D2 | Zonöverträdelse (blockerad utgående trafik) | `Zonöverträdelse elev-10 (ZON-UT-DROP)` | elev-10 | (se nedbrytningen) | 0 larm | 0 | Låg i normaltrafik 9-11 nov, behöver mätas om efter 11 nov |
 | D3 | Kommando som körs som root (sudo) | `T1548-Sudo and Sudo Caching elev-43` | elev-43 | T1548.003 | 8 larm | cirka 15 | Medelhög till hög |
-| D4 | (teamets egen händelse) | | | | | | |
+| D4 | SELinux nekande | `D4 - Upprepade SELinux-nekanden` | elev-43 | 100200 | 1 kontrollerat test | 1 | 3 - Medel |
 
 ---
 
@@ -70,21 +70,41 @@ Detektionen ägs av elev-43 (Jesper).
 | Falsklarmsrisk | Medelhög till hög. Varje sudo till root är ett larm, och i normaltrafik kom 8 larm på 32 minuter, alla från student med läsande kommandon (till exempel `nft list ruleset`, `tail -n 50 /var/log/secure`). Larmet säger därför inte att något är fel, utan att playbooken måste skilja kända administrationskommandon från oväntade (till exempel `useradd`, `chmod`, `rm` på loggar, `nmap`). |    
 
 
-## Händelse 4: Datastöld (exfiltration), FIKTIV
+## Händelse 4: Upprepade SELinux-nekanden
 
-Detektionen är fiktiv. Vi har inget bevis för att larmet fungerar: ingen monitor är byggd eller testad och brus är inte mätt.
+Detektionen ägs av elev-43 (Jesper).
 
 | Del | Svar |
-|---|---|
-| Loggkälla | Wazuhs larm i `wazuh-alerts-*` som bygger på loggar från våra servrar via loggservern |
-| Fält vi använder | `rule.mitre.id`, `location`, `data.srcip`, `data.dstip`, `data.srcuser` |
-| Riktiga värden | Ej mätt. Vi har ingen riktig träff för `T1041`. Teknikerna som finns i vår data är T1110, T1110.001, T1021, T1021.004, T1078 och T1548.003 (T1041 saknas i listan över värden). |
-| Exempel ur full_log | Ingen riktig loggrad finns |
-| Detektionens fråga (antagen) | `rule.mitre.id: "T1041"` |
-| ATT&CK-teknik | T1041 Exfiltration Over C2 Channel (Exfiltration): data skickas ut över samma kanal som angriparen styr tjänsten med |
-| Gränsfall som inte ska träffa | En känd backup eller synkning till ett tillåtet mål (står i flödestabellen) är inte datastöld. Det intressanta är ett okänt mål, ett tjänstekonto som inte borde skicka ut data, eller jämna mellanrum och stor mängd. |
-| Brus i normaltrafik | Ej mätt |
-| Fönstrets längd | Ej mätt |
-| Träffar per timme | Ej mätt |
-| Falsklarmsrisk | Okänd, eftersom detektionen inte är testad. Troligen medelhög, eftersom legitima backuper och synkningar kan se likadana ut som stöld. |
-| Nästa steg | Sök `rule.mitre.id: "T1041"` över en längre tid och bekräfta om den finns. Bygg annars en riktig monitor (till exempel från vår U6.5-monitor för upprepade uppladdningar), mät brus och testa den. |
+| :--- | :--- |
+| Loggkälla | SELinux AVC-händelser från auditd på elev-43, som skickas via audisp-syslog till loggservern. Wazuh registrerar händelserna i `wazuh-alerts-*`. |
+| Fält vi använder | `rule.id`, `location`, `timestamp`, `full_log`. |
+| Riktiga värden | `rule.id: 100200`, `rule.level: 5`, `rule.description: SELinux (AVC): åtkomst nekad`, `predecoder.program_name: audisp-syslog`, `agent.name: log`, `comm: zonvakt`, `tclass: file`, `permissive: 0`. |
+| Exempel ur full_log | `avc: denied { append } for pid=991 comm="zonvakt" name="zonvakt-otillaten" scontext=system_u:system_r:zonvakt_t:s0 tcontext=system_u:object_r:etc_t:s0 tclass=file permissive=0` |
+| Detektionens fråga | `rule.id: 100200 AND location: *elev-43*` |
+| Monitor | `D4 - Upprepade SELinux-nekanden`, Per query monitor, index `wazuh-alerts-*`, schema 1 minut, tid senaste 5 minuterna, trigger `ctx.results[0].hits.total.value >= 5`, severity 3. |
+| ATT&CK-teknik | Ingen verifierad ATT&CK-mappning. SELinux-nekanden kan indikera otillåtna åtkomstförsök, men är inte tillräckliga för att fastställa en specifik angreppsteknik. |
+| Gränsfall som inte ska träffa | Tillåtna operationer ska inte generera AVC-nekanden. Färre än fem matchande händelser inom fem minuter ska inte utlösa monitorns larm. Händelser från andra servrar omfattas inte. |
+| Brus i normaltrafik (2026-12-01, före test) | 0 matchande händelser under de senaste 48 timmarna. |
+| Fönstrets längd (normaltrafik) | 48 timmar. |
+| Träffar per timme (normaltrafik) | 0 per timme (0 / 48). |
+| Brus i hela verifierade fönstret | 0 matchande händelser under det uppmätta 48-timmarsfönstret före testet. Äldre SELinux-nekanden finns från tidigare arbete med härdning och policyutveckling. |
+| Falsklarmsrisk | Preliminärt låg under den uppmätta perioden. Upprepade nekanden kan dock uppstå vid legitimt administrationsarbete, säkerhetstester eller felkonfiguration. Playbooken måste därför skilja förväntade nekanden från misstänkt aktivitet. Längre brusmätning krävs för en säkrare bedömning. |
+
+### Verifiering
+
+Den 1 december 2026 genomfördes fem kontrollerade körningar av `testa-zonvakt.sh` med SELinux i Enforcing-läge.
+
+Fem AVC-nekanden registrerades mellan 08:41:22 och 08:41:30 UTC. D4 utlöste ett larm klockan 08:42 UTC. Inga monitorfel registrerades.
+
+Det negativa testet gav 0 träffar och triggern returnerade `false`.
+
+Tekniskt testresultat: Godkänt.
+
+Oberoende test av annan gruppmedlem återstår.
+
+### Tidigare detektionsförsök
+
+Den tidigare planerade exfiltrationsdetektionen ersattes eftersom den inte kunde verifieras med tillgängliga loggar och regler.
+
+##### upddateringar:
+2026-12-02 jesperthomsen-git@elev-43: ## Händelse 4: Upprepade SELinux-nekanden

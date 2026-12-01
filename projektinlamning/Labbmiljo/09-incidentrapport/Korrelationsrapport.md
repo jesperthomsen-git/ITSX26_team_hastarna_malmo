@@ -50,3 +50,24 @@ Skillnader mot huvudfallet
 | Lateral rörelse via SSH | Jag hittade ingen utgående SSH-anslutning från min server till en annan intern värd efter inloggningen. | Den vidare SSH-anslutningen i huvudfallet saknar motsvarighet i min analys. Nästa observerade steg var DNS-trafiken. |
 | DNS TXT | Kl. 11:12:53–11:12:57 såg jag 14 TXT-frågor i paketintervallet 696–728. | TXT-trafik syns i båda fångsterna. I min fångst kom den efter inloggningen utan någon observerad lateral SSH-anslutning däremellan. |
 | Återkommande trafik till TCP/1514 | Jag såg 34 SYN-paket till 172.20.1.58:1514 med ungefär fem sekunders mellanrum och RST-svar. | Båda fångsterna visar regelbundna anslutningsförsök som avvisas. Mönstret stöder hypotesen om en felkonfiguration. |
+
+
+Korrelationslogg: elev-10
+Fångst: elev-10, 2026-11-18 (UTC). Loggkälla: Wazuh Discover, index wazuh-archives-*.
+Matchning: tid (inom ca 2 s), källadress och källport.
+
+| Steg | Nätverksbevis (Wireshark) | Loggbevis (Wazuh) | Tid (UTC) | Lucka |
+|---|---|---|---|---|
+| Portskanning (T1046) | 220 SYN-paket från en källa (källport 44000) mot många portar, första paket 83 | Sökte ZON-IN-DROP 18 nov 11:10–11:14 UTC: 2 träffar, men de är från elev-05 och en annan källa (85.217.140.47, port 443). Ingen träff från 172.20.1.114 | paket 11:11:59,156 | Loggen visar inte skanningen |
+| Port 22 hittad öppen | SYN, SYN-ACK, RST mot port 22, paket 219–221 | Ingen träff för 172.20.1.114 vid den tiden | 11:12:02,777 | Loggen saknar steget |
+| Lyckad inloggning (T1078) | Lång SSH-session, paket 533 (källport 51115) | sshd: Accepted password, regel 5715, srcip 172.20.1.114, srcport 51115 | paket 11:12:17,361, full_log 11:12:18 | Ca 1,5 s |
+| SSH vidare (T1021, hypotes) | Paket 542–551, SSH från servern till en annan intern maskin | Ingen träff på 172.20.1.118 | 11:12:22,395 | Loggen saknar steget. Utgående SSH loggas inte på min server |
+| DNS-tunnel (T1048) | 14 TXT-frågor mot samma domän, första paket 552 | Ingen träff på telemetri-app | 11:12:25,660 | Syns bara i nätverket. Wazuh tar inte emot DNS-frågor |
+| Felkonfiguration | SYN var 5:e sekund mot loggservern port 1514, svar RST | Sökte 1514: träffarna är audit-id från en annan server, inte porten. Ingen relevant träff | Hela fångsten | Loggen visar inte steget |
+| Brute force (T1110) | Saknas: bara 3 SYN mot port 22 (paket 219, 533, 542) | Saknas | – | Steget finns inte i min fångst |
+Observation och slutsats
+Observation: träffarna på 172.20.1.114 är tre inloggningar kl. 11:00:56, 11:12:18 och 11:42:00. Bara 11:12:18 (port 51115) matchar paket 533.
+
+Observation: ZON-IN-DROP-träffarna i fönstret 11:10–11:14 UTC kommer från elev-05 och en annan källadress, inte från 172.20.1.114.
+Slutsats (min tolkning): T1078 är styrkt för paket 533. T1021 är en hypotes, eftersom loggbevis saknas och inloggningen varade bara ca 0,24 s.
+Slutsats (min tolkning): bara den lyckade inloggningen syns i både nätverket och loggen. De andra stegen syns bara i nätverksfångsten. För att se dem i loggar behövs DNS-loggar eller nätverksloggar (till exempel Suricata) och loggar från den andra maskinen.
