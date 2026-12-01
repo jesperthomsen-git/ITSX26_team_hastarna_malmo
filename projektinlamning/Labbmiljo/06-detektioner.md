@@ -113,5 +113,5 @@ och Wazuh-regel 100200 på ytterligare en server.
 
 Den tidigare planerade exfiltrationsdetektionen ersattes eftersom den inte kunde verifieras med tillgängliga loggar och regler.
 
-##### upddateringar:
+##### uppdateringar:
 2026-12-01 jesperthomsen-git@elev-43: Tagit bort fiktiv D4 del och ersatt den med ## Händelse 4: Upprepade SELinux-nekanden

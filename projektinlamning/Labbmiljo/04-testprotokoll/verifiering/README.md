@@ -17,16 +17,18 @@ Verifiera att inkommande och utgående trafik överensstämmer med flödestabell
 
 ## Testresultat
 
-| Testfall | Funktion | Resultat |
+| Flöde | Tillåten trafik | Nekad trafik |
 |---|---|---|
-| D1 | SSH från jump | Godkänt |
-| D3 | DNS över TCP, båda servrarna | Godkänt |
-| D5 | TCP-anslutning till loggserver | Godkänt |
-| D7 | HTTPS till paketförråd | Godkänt |
-| D8 | Zonvakt från jump | Godkänt |
-| D9-nek | Blockerad HTTP från jump | Godkänt |
-
-Samtliga sju genomförda TCP-tester överensstämmer med förväntat resultat.
+| D1 – SSH | Godkänd | Ej testad |
+| D2 – CTF | Ej testad | Ej testad |
+| D3 – DNS | Godkänd TCP/UDP | Godkänd TCP/UDP |
+| D4 – NTP | Godkänd | Godkänd |
+| D5 – Loggtrafik | Godkänd TCP/6514 | Godkänd TCP/514 |
+| D6 – DHCP | Delvis verifierad | Ej testad |
+| D7 – HTTPS | Godkänd | Godkänd |
+| D8 – Zonvakt | Godkänd från jump | Ej testad |
+| D9 – Apache | Ej testad | Godkänd från jump |
+| F3 – Databastrafik | Ej testad | Blockering loggverifierad |
 
 ## Loggverifiering
 
@@ -40,11 +42,23 @@ Loggarna bekräftar bland annat blockerad HTTP-trafik från jump till elev-43.
 
 ## Begränsningar
 
-- Testskriptet verifierar TCP-anslutningar, inte fullständig applikationsfunktion.
-- DNS över UDP, NTP och DHCP omfattas inte av dessa TCP-tester.
-- Testfall från CTF har inte genomförts eftersom åtkomst saknas.
-- Beständighet för D7 efter omstart återstår att verifiera.
+- Testskriptet verifierar TCP-anslutningar.
+- UDP verifierades genom separata funktionstester för D3 och D4.
+- CTF-tester kunde inte genomföras eftersom åtkomst saknas.
+- Ytterligare tester från jump genomförs inte.
+- Aktiva DHCP-tester undviks för att inte störa nätverksanslutningen.
+- Fullständig verifiering av teaminterna flöden saknas.
 
 ## Slutsats
 
-Samtliga genomförda TCP-tester gav förväntat resultat. Testresultat, brandväggsloggar och aktivt regelverk utgör tillsammans ett spårbart verifieringsunderlag för elev-43.
+Samtliga genomförda anslutningstester överensstämmer med förväntat utfall. D7:s beständighet efter omstart är verifierad.
+
+Återstående testluckor är dokumenterade.
+
+
+
+
+
+##### uppdateringar:
+2026-12-01 jesperthomsen-git@elev-43: tagit bort ## Testresultat, ## Begränsningar och ## Slutsats med ny info
+

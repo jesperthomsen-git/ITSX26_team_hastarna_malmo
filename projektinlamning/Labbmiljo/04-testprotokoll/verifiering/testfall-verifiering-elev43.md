@@ -72,6 +72,47 @@ TCP: 15:18:43–15:18:47
 Tidigare positiva TCP-tester är också godkända.
 Inga ändringar av regelverket genomfördes.
 
+## D4 – NTP-verifiering
 
-##### upddateringar:
+**Datum:** 2026-12-01
+
+| Testfall | Destination | Förväntat | Faktiskt | Status |
+|---|---|---|---|---|
+| D4-till | 213.239.239.164:123/UDP | Öppen | Aktiv tidssynkronisering, Reach 377 | Godkänd |
+| D4-nek | 162.159.200.1:123/UDP | Blockerad | PermissionError | Godkänd |
+
+Blockeringen verifierades genom brandväggsloggen
+15:28:03 med ZON-UT-DROP, PROTO=UDP och DPT=123.
+
+## D5 – Kompletterande loggtrafiktest
+
+**Datum:** 2026-12-01
+
+| Testfall | Destination | Förväntat | Faktiskt | Status |
+|---|---|---|---|---|
+| D5-nek | 172.20.1.58:514/TCP | Tyst | Timeout (124) | Godkänd |
+
+Blockeringen verifierades kl. 15:35:09–15:35:10
+genom ZON-UT-DROP, PROTO=TCP och DPT=514.
+
+Tidigare positivt test mot TCP/6514 är godkänt.
+UDP/514 omfattades inte av detta test.
+
+## D6 – DHCP-verifiering
+
+**Datum:** 2026-12-01
+
+NetworkManager bekräftar en tilldelad DHCP-adress
+på eth0 kl. 15:06:14 efter systemstart.
+
+De specifika D6-reglerna är inte verifierade.
+Aktiva DHCP-tester avstås för att undvika
+störningar i nätverksanslutningen.
+
+Status: Delvis verifierad.
+
+##### uppdateringar:
 2026-12-01 jesperthomsen-git@elev-43: lade till ## D3 – Kompletterande DNS-verifiering
+2026-12-01 jesperthomsen-git@elev-43: lade till ## D4 – NTP-verifiering
+2026-12-01 jesperthomsen-git@elev-43: lade till ## D6 – DHCP-verifiering
+2026-12-01 jesperthomsen-git@elev-43: lade till ## D5 – Kompletterande loggtrafiktest
