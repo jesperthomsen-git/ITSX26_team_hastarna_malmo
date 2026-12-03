@@ -34,6 +34,7 @@ Nekad trafik loggas i värdbrandväggen med prefixen `ZON-IN-DROP` och `ZON-UT-D
 - F2: Inkommande regel saknas i det gemensamma regelverket.
 - F3: Positiv funktion är inte verifierad.
 - F4: Trafiken lämnar klientservern, men svar har inte verifierats.
+- D5c: Certifikathämtning över TCP/80 beskrivs i ADR-002, men regelns omfattning och behov behöver bekräftas.
 
 ## Underlag
 
@@ -45,7 +46,6 @@ Nekad trafik loggas i värdbrandväggen med prefixen `ZON-IN-DROP` och `ZON-UT-D
 - [Beslutsunderlag](../../10-beslutsunderlag.md)
 
 Spårbarhetslistan redovisar beslutade flöden och dokumenterade verifieringsresultat. Den innebär inte att samtliga regler är implementerade eller verifierade på alla servrar.
-
 
 
 
