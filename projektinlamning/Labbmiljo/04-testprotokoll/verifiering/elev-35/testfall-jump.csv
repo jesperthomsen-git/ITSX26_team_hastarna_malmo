@@ -1,0 +1,5 @@
+id,kalla,destination,port,protokoll,riktning,forvantat,faktiskt
+D1-till,jump,172.20.1.135,22,tcp,in,oppen,
+V7-80-nek,jump,172.20.1.135,80,tcp,in,tyst,
+V7-7535-nek,jump,172.20.1.135,7535,tcp,in,tyst,
+OVRIG-nek,jump,172.20.1.135,9000,tcp,in,tyst,
