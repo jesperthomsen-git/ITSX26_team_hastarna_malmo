@@ -53,7 +53,7 @@ ITSX26_team_hastarna_malmo/
     │       ├── andringsforslag.md
     │       └── avvikelselistor/
     │
-    ├── 10-beslutsunderlag/
+    ├── 10-beslutsunderlag.md
     └── 11-metodbilaga.md
 </pre>
 
