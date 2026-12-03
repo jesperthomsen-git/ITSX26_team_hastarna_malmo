@@ -53,7 +53,9 @@ ITSX26_team_hastarna_malmo/
     │       ├── andringsforslag.md
     │       └── avvikelselistor/
     │
+    ├── Demons körschema.md
     ├── 10-beslutsunderlag.md
-    └── 11-metodbilaga.md
+    ├── 11-metodbilaga.md
+    └── 12-leveranslista.md
 </pre>
 
