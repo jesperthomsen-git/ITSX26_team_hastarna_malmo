@@ -46,5 +46,11 @@ Jag valde att dokumentera begränsningar öppet istället för att påstå att s
 
 Arbetet resulterade i kompletterade testprotokoll, verifiering av D7:s beständighet och en uppdaterad README.
 
+| Tillfälle | Fråga/prompt till AI | Sammanfattning av AI-svar | Vad kontrollerade du själv? | Vad ändrade eller valde du bort? | Slutsats med egna ord |
+|---|---|---|---|---|---|
+| 2026-12-03 | Hjälp mig att korrigera spårbarhetslistan under 05-loggstrategi. | AI jämförde adressplanen, flödestabellen, regelverket och verifieringsunderlagen. Föreslog korrigerade adresser, portar, flödes-ID:n och verifieringsstatusar. | Jag kontrollerade att ADR 002 fortfarande var aktuell | Inaktuella adresser, portar och flödes-ID:n ersattes i dokumentationsförslaget. Ej verifierade flöden markerades som sådana. | Spårbarhetslistan ska återspegla labbmiljön och tydligt skilja mellan beslutade, implementerade och verifierade regler. Dokumentationsändringar är inte bevis för fungerande implementation. |
+
+
 ##### uppdateringar:
 2026-12-01 jesperthomsen-git@elev-43: lagt till ## 2026-12-01 – Kompletterande verifiering och dokumentation
+2026-12-03 jesperthomsen-git@elev-43: lagt till ny Ai usage angående hjälp med spårbarhetslistan
