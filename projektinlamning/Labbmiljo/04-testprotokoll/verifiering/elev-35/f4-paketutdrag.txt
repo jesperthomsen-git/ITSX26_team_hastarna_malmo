@@ -1,0 +1,6 @@
+reading from file f4-felsokning.pcap, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 262144
+Warning: interface names might be incorrect
+dropped privs to tcpdump
+16:24:07.432582 eth2  Out IP 10.40.4.42.43826 > 10.40.4.10.80: Flags [S], seq 897413385, win 64860, options [mss 1410,sackOK,TS val 4291372345 ecr 0,nop,wscale 7], length 0
+16:24:08.477013 eth2  Out IP 10.40.4.42.43826 > 10.40.4.10.80: Flags [S], seq 897413385, win 64860, options [mss 1410,sackOK,TS val 4291373390 ecr 0,nop,wscale 7], length 0
+16:24:10.524992 eth2  Out IP 10.40.4.42.43826 > 10.40.4.10.80: Flags [S], seq 897413385, win 64860, options [mss 1410,sackOK,TS val 4291375438 ecr 0,nop,wscale 7], length 0

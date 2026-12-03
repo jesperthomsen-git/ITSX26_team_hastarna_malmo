@@ -1,0 +1,7 @@
+id,forvantat,faktiskt
+F4-till,oppen,tyst (3005 ms)
+D3-TCP-till,oppen,oppen (5 ms)
+D5-TLS-till,oppen,oppen (7 ms)
+D5-klartext-nek,tyst,tyst (3004 ms)
+D7-till,oppen,oppen (20 ms)
+F4-felport-nek,tyst,tyst (3004 ms)

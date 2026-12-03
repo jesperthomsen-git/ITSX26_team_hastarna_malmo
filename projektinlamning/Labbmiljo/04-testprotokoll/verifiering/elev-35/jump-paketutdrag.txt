@@ -1,0 +1,8 @@
+2026-12-03 16:17:31.638696 IP 172.20.1.2.46942 > 172.20.1.135.22: Flags [S], seq 2718986729, win 64860, options [mss 1410,sackOK,TS val 3476170810 ecr 0,nop,wscale 7], length 0
+2026-12-03 16:17:31.638788 IP 172.20.1.135.22 > 172.20.1.2.46942: Flags [S.], seq 1813568297, ack 2718986730, win 64308, options [mss 1410,sackOK,TS val 2300036412 ecr 3476170810,nop,wscale 7], length 0
+2026-12-03 16:17:31.643999 IP 172.20.1.2.37378 > 172.20.1.135.80: Flags [S], seq 2641987814, win 64860, options [mss 1410,sackOK,TS val 3476170815 ecr 0,nop,wscale 7], length 0
+2026-12-03 16:17:32.652567 IP 172.20.1.2.37378 > 172.20.1.135.80: Flags [S], seq 2641987814, win 64860, options [mss 1410,sackOK,TS val 3476171824 ecr 0,nop,wscale 7], length 0
+2026-12-03 16:17:34.647438 IP 172.20.1.2.53772 > 172.20.1.135.7535: Flags [S], seq 628799893, win 64860, options [mss 1410,sackOK,TS val 3476173818 ecr 0,nop,wscale 7], length 0
+2026-12-03 16:17:35.660694 IP 172.20.1.2.53772 > 172.20.1.135.7535: Flags [S], seq 628799893, win 64860, options [mss 1410,sackOK,TS val 3476174832 ecr 0,nop,wscale 7], length 0
+2026-12-03 16:17:37.652918 IP 172.20.1.2.54754 > 172.20.1.135.9000: Flags [S], seq 3115311446, win 64860, options [mss 1410,sackOK,TS val 3476176824 ecr 0,nop,wscale 7], length 0
+2026-12-03 16:17:38.668628 IP 172.20.1.2.54754 > 172.20.1.135.9000: Flags [S], seq 3115311446, win 64860, options [mss 1410,sackOK,TS val 3476177840 ecr 0,nop,wscale 7], length 0

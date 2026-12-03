@@ -1,0 +1,29 @@
+table inet zon {
+	chain in {
+		type filter hook input priority filter; policy drop;
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 4695 bytes 425078 accept
+		iif "lo" counter packets 2 bytes 192 accept
+		ip saddr 172.20.1.2 tcp dport 22 counter packets 4 bytes 240 accept comment "D1 SSH fran jump"
+		ip saddr 172.20.1.10 tcp dport 22 counter packets 0 bytes 0 accept comment "D2 SSH fran ctf"
+		ip saddr 172.20.1.10 tcp dport { 80, 7535 } counter packets 0 bytes 0 accept comment "Vecka 7 HTTP och zonvakt fran ctf"
+		limit rate 10/minute burst 5 packets log prefix "ZON-IN-DROP " level info
+		counter packets 6 bytes 360 drop comment "Neka ovrig inkommande trafik"
+	}
+
+	chain ut {
+		type filter hook output priority filter; policy drop;
+		ct state invalid counter packets 0 bytes 0 drop
+		ct state established,related counter packets 4341 bytes 669385 accept
+		oif "lo" counter packets 2 bytes 192 accept
+		ip daddr 10.40.4.10 tcp dport 80 counter packets 0 bytes 0 accept comment "F4 Staff till portal"
+		ip daddr { 185.12.64.1, 185.12.64.2 } udp dport 53 counter packets 1 bytes 74 accept comment "D3 DNS UDP"
+		ip daddr { 185.12.64.1, 185.12.64.2 } tcp dport 53 counter packets 0 bytes 0 accept comment "D3 DNS TCP"
+		ip daddr 213.239.239.166 udp dport 123 counter packets 31 bytes 2356 accept comment "D4 NTP"
+		ip daddr 172.20.1.58 tcp dport 6514 counter packets 0 bytes 0 accept comment "D5 TLS loggserver"
+		udp sport 68 udp dport 67 counter packets 0 bytes 0 accept comment "D6 DHCP"
+		ip daddr 146.75.122.132 tcp dport 443 counter packets 0 bytes 0 accept comment "D7 Rocky Linux paketuppdateringar"
+		limit rate 10/minute burst 5 packets log prefix "ZON-UT-DROP " level info
+		counter packets 0 bytes 0 drop comment "Neka ovrig utgaende trafik"
+	}
+}
