@@ -1,9 +1,9 @@
 # 10. Beslutsunderlag – Team 4 Hästarna
 
-**Kurs:** ITSX26 – Infrastruktur och nätverksgrunder
-**Datum:** 2026-12-02
-**Status:** Granskat och godkänt av samtliga teammedlemmar.
-**Godkännandedatum:** 2026-12-03
+**Kurs:** ITSX26 – Infrastruktur och nätverksgrunder <br>
+**Datum:** 2026-12-02 <br>
+**Status:** Granskat och godkänt av samtliga teammedlemmar. <br>
+**Godkännandedatum:** 2026-12-03 <br>
 
 ## Syfte och skyddsvärda tillgångar
 
